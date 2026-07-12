@@ -13,5 +13,14 @@ My roadmap to becoming a software engineer.
 
 ## Progress
 
-- ✅ Day001: Git & GitHub setup
-- ✅ First Python program
+- ✅ Day 01
+  - Git & GitHub
+  - Variables
+  - Input / Output
+  - Calculator
+
+- ✅ Day 02
+  - if / elif / else
+  - while
+  - random
+  - Number Guessing Game
