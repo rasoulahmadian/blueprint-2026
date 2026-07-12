@@ -24,3 +24,4 @@ My roadmap to becoming a software engineer.
   - while
   - random
   - Number Guessing Game
+  - Calculator with Functions
