@@ -1,0 +1,222 @@
+students = []
+
+
+def get_id():
+
+      while True:
+            student_id = input("Student ID (5-Digit Number): ")
+
+            if not student_id.isdigit() or len(student_id) != 5:
+                  print("Invalid ID, Please Enter A 5-Digit Number")
+                  continue
+            else:
+                  break
+      
+      return student_id
+
+
+
+def get_name():
+      return input("Name: ").lower()
+
+
+
+def get_major():
+      return input("major: ").lower()
+
+
+
+def get_age():
+      while True:
+            try:
+                  return int(input("Age: "))
+            except ValueError as e:
+                  print(e)
+
+    
+            
+def get_gpa():
+      while True:
+            try:
+                  return float(input("GPA: "))
+            except ValueError as e:
+                  print(e)
+
+
+def input_info():
+      return get_id(), get_name(), get_age(), get_major(), get_gpa()
+
+
+
+def add_student (info, students):
+
+      students.append(dict(id = info[0],
+                              name = info[1],
+                              age = info[2],
+                              major = info[3],
+                              grade_point_avarage = info[4]))
+      
+      print("Student Added Successfully.")
+
+
+
+def print_students(students):
+
+      print("\n=======STUDENTS======")
+
+      for student in students:
+            print(f"\nID: {student['id']}")
+            print(f"Name: {student['name']}")
+            print(f"Age: {student['age']}")
+            print(f"Major: {student['major']}")
+            print(f"GPA: {student['grade_point_avarage']}")
+            print("\n------------------")
+
+
+
+def student_exists(student_id, students):
+    
+    for student in students:
+
+      if student_id == student.get("id"):
+            return True
+      return False
+
+
+def search_student(student_id, students):
+      
+      if student_exists(student_id, students):
+            for student in students:
+                  if student_id == student.get("id"):
+                        print(f"\n-----------\nID: {student['id']}")
+                        print(f"Name: {student['name']}")
+                        print(f"Age: {student['age']}")
+                        print(f"Major: {student['major']}")
+                        print(f"GPA: {student['grade_point_avarage']}\n----------")
+      else:
+            print("NOT Found!")
+
+
+
+def remove_student(student_id, students):
+
+      students.remove(search_student(student_id, students))
+
+
+
+def count_students(students):
+      return len(students)
+
+
+
+def sort_students(students):
+      students.sort(key=lambda student: student["name"])
+      print("Sorted!")
+
+
+
+def update_students(students):
+      
+      print("Enter student ID: ")
+      student_id = get_id()
+      
+      if student_exists(student_id, students):
+            student = search_student(student_id, students)
+            student["name"] = get_name()
+            student["age"] = get_age()
+            student["major"] = get_major()
+            student["grade_point_avarage"] = get_gpa()
+            print("Updated!")
+
+      else:
+            print("Student NOT Found!")
+
+
+
+def clear_list(students):
+      is_sure = input("Are you sure? (y/n)")
+
+      if is_sure.lower() == "y":
+            students.clear()
+            print("Cleared!")
+
+      elif is_sure.lower() == "n":
+            return
+      
+      else:
+            print ("Invalid Choice!")
+
+
+
+def print_menu():
+      print("\n======= menu =======")
+      print("1. Add Student")
+      print("2. Show All Students")
+      print("3. Delete Student By ID")
+      print("4. Search Student By ID")
+      print("5. Count Students")
+      print("6. Sort Students By Name")
+      print("7. Update Student By ID")
+      print("8. Clear All Students")
+      print("9. Exit")
+      print("----------")
+
+
+def main():
+      while True:
+
+            print_menu()
+
+            try:
+                  choice = int(input("Choose: "))
+            except ValueError as e:
+                  print(e)
+                  continue
+
+
+            if choice == 1:
+                  info = input_info()
+                  if student_exists(info[0], students):
+                        print("Student Already Exists")
+                  else:
+                        add_student(info, students)
+            elif choice == 2:
+                  if students:
+                        print_students(students)
+                  else:
+                       print("No students yet.")
+            elif choice == 3:
+                  
+                  print("Enter student ID: ")
+                  student_id = get_id()
+                  if student_exists(student_id, students):
+                        remove_student(student_id, students)
+                  else:
+                        print("NOT found!")
+            elif choice == 4:
+                  
+                  print("Enter student ID: ")
+                  student_id = get_id()
+                  if student_exists(student_id, students):
+                        search_student(student_id, students)
+                  else:
+                        print("NOT found!")
+            elif choice == 5:
+                  print(f"Total students: {count_students(students)}")
+            elif choice == 6:
+                  sort_students(students)
+            elif choice == 7:
+                  update_students(students)
+            elif choice == 8:
+                  clear_list(students)
+            elif choice == 9:
+                  break
+            else:
+                  print("Invalid choice!")
+
+
+
+
+
+if __name__ == "__main__":
+    main()
